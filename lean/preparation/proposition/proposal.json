@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_n$ be the $n$th prime, with $p_1=2$.",
+      "id": "one-based-prime-index",
+      "lean_fragment": "let primeAt : ℕ → ℕ := fun n => Nat.nth Nat.Prime (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 2$ and integers $k\\ge 0$, put\n$$A(n,k)=\\prod_{i=0}^{k-1}\\frac{p_{n+i}}{p_{n+i}-1},\\qquad A(n,0)=1.$$",
+      "id": "finite-euler-factor-product",
+      "lean_fragment": "let productFrom : ℕ → ℕ → ℚ := fun n length =>\n    (Finset.range length).prod (fun offset =>\n      (primeAt (n + offset) : ℚ) / ((primeAt (n + offset) : ℚ) - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 2$, the Norton threshold length $a(n)$ is the unique positive integer satisfying\n$$A\\bigl(n,a(n)-1\\bigr)<2<A\\bigl(n,a(n)\\bigr).$$",
+      "id": "strict-norton-threshold",
+      "lean_fragment": "let a : ℕ → ℕ := fun n =>\n    sInf {length : ℕ | 0 < length ∧\n      productFrom n (length - 1) < 2 ∧ 2 < productFrom n length}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 3$, let\n$$f(n)=a(n+1)+a(n-1)-2a(n).$$",
+      "id": "signed-second-difference",
+      "lean_fragment": "let secondDifference : ℕ → ℤ := fun n =>\n    (a (n + 1) : ℤ) + (a (n - 1) : ℤ) - 2 * (a n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $j\\ge 2$, write $g(j)=p_j-p_{j-1}$ for the prime gap immediately before $p_j$.",
+      "id": "preceding-prime-gap",
+      "lean_fragment": "let precedingGap : ℕ → ℕ := fun n => primeAt n - primeAt (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge 3$ with $f(n)<0$, does $g(n)>g(m)$ hold for every integer $m$ with $2\\le m<n$?",
+      "id": "negative-implies-strict-record",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n → secondDifference n < 0 →\n    ∀ m : ℕ, 2 ≤ m → m < n → precedingGap m < precedingGap n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bdedcb90b587e873c63f33ab4ab7ae10b5c09bae",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the starting index, computes the second difference as a signed integer, and requires the preceding gap to exceed every earlier gap strictly.",
+      "credit": "Joshua Zelinsky posed the second question in Section Five of his 2021 paper. He credits K. Norton with defining the threshold length and introduces the second difference and record comparison in his discussion.",
+      "motivation": "The Norton threshold length counts how many consecutive Euler factors are needed for the product to exceed two. Zelinsky found two negative second differences at primes immediately after record gaps and asked whether every negative second difference occurs at such a record.",
+      "statement": "For each integer $n\\ge 3$, let\n$$f(n)=a(n+1)+a(n-1)-2a(n).$$\nFor each integer $j\\ge 2$, write $g(j)=p_j-p_{j-1}$ for the prime gap immediately before $p_j$. For every $n\\ge 3$ with $f(n)<0$, does $g(n)>g(m)$ hold for every integer $m$ with $2\\le m<n$?",
+      "title": "Zelinsky’s Question Two on negative Norton second differences and record prime gaps"
+    },
+    "zh": {
+      "contribution": "形式化陈述明确下标的起点，在整数中计算有符号的二阶差分，并要求对应的前置间隙严格大于所有更早的间隙。",
+      "credit": "Joshua Zelinsky 在二〇二一年论文第五节提出第二问。他把阈值长度的定义归于 K. Norton，并在讨论中给出二阶差分和严格纪录的判据。",
+      "motivation": "Norton 阈值长度衡量从给定素数开始，要让连续因子的乘积超过二需要多少项。Zelinsky 发现两处负的二阶差分都紧随创纪录的素数间隙，因而追问所有负值是否都出现在这样的纪录处。",
+      "statement": "对每个整数 $n\\ge 3$，定义有符号二阶差分\n$$f(n)=a(n+1)+a(n-1)-2a(n).$$\n对每个整数 $j\\ge 2$，记 $g(j)=p_j-p_{j-1}$ 为紧邻 $p_j$ 之前的素数间隙。是否对每个满足 $f(n)<0$ 的 $n\\ge 3$，以及每个满足 $2\\le m<n$ 的整数 $m$，都有 $g(n)>g(m)$？",
+      "title": "Zelinsky 关于负的 Norton 长度二阶差分与创纪录素数间隙的第二问"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-015247-E1B6-NegativeNortonSecondDifferencesFollowRecordPrimeGaps",
+  "review_scope": {
+    "boundary_cases": "The prime at index one is available for the first gap, and the first centered difference uses the length starting at index two. A tied gap fails the strict record comparison.",
+    "correspondence": {
+      "conclusion": "For every admissible tested index with a negative second difference, its preceding gap must exceed each earlier gap strictly.",
+      "correspondence": "The one-based prime indices, rational finite products, natural crossing lengths and signed integer differences in the Lean target realize the objects in the original question.",
+      "definitions": "Equation Eighty supplies the two strict comparisons around the threshold. Page forty-five supplies the centered signed difference and the preceding gap.",
+      "hypotheses": "The tested index is at least three so that the preceding threshold length is defined. Each compared earlier gap ends at a prime whose index is at least two.",
+      "reviewer": "site-review-o-0sWdmwjNg-YsHwPC1Ebj7_PlSjNBwVIzkRhrfedUk",
+      "scope": "The target expresses Question Two on page forty-five by itself. Its quantifiers formalize the subset relation posed by Zelinsky.",
+      "source_statement": "Page forty-five, Question Two asks whether every negative signed second difference of the Norton threshold length occurs at a strict record preceding prime gap."
+    },
+    "dependencies": "The statement uses the increasing prime enumeration, finite rational products, a least natural crossing length and integer arithmetic. Correspondence of the crossing with the length uses the classical divergence of the prime Euler product.",
+    "domains": "The manuscript uses integer indices with nonnegative lower bounds, so the corresponding Lean natural indices have exactly the same admissible values. The difference of lengths is signed.",
+    "nonvacuity": "Every allowed start has a unique strict crossing by the divergence and strict increase of the prime products and the parity obstruction to equality. The paper exhibits negative second differences.",
+    "preparer": "site-publication-bdedcb90b587e873c63f33ab4ab7ae10b5c09bae",
+    "reviewer": "site-review-o-0sWdmwjNg-YsHwPC1Ebj7_PlSjNBwVIzkRhrfedUk",
+    "source_sha256": "bf0445aec167d9f76b6476a88763ad6f830ae09ebdfc78d3dee0486c0d27d414",
+    "target_digest": "8e5bb158f72bf8eb8c8606713abfd788c686686c30d88261c02a2d8f914a40c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "Section Five, page forty-five, Question Two following Proposition Three. The Norton threshold length is defined in Equation Eighty on page thirty-five.",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky posed the question and credited K. Norton with defining the threshold length. Zelinsky defined the second difference and the strict record condition on page forty-five.",
+    "revision": "bdedcb90b587e873c63f33ab4ab7ae10b5c09bae",
+    "sha256": "bf0445aec167d9f76b6476a88763ad6f830ae09ebdfc78d3dee0486c0d27d414"
+  },
+  "source_digest": "bf0445aec167d9f76b6476a88763ad6f830ae09ebdfc78d3dee0486c0d27d414",
+  "sources": {
+    "README.md": {
+      "sha256": "bf0445aec167d9f76b6476a88763ad6f830ae09ebdfc78d3dee0486c0d27d414"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let primeAt : ℕ → ℕ := fun n => Nat.nth Nat.Prime (n - 1)\n  let productFrom : ℕ → ℕ → ℚ := fun n length =>\n    (Finset.range length).prod (fun offset =>\n      (primeAt (n + offset) : ℚ) / ((primeAt (n + offset) : ℚ) - 1))\n  let a : ℕ → ℕ := fun n =>\n    sInf {length : ℕ | 0 < length ∧\n      productFrom n (length - 1) < 2 ∧ 2 < productFrom n length}\n  let secondDifference : ℕ → ℤ := fun n =>\n    (a (n + 1) : ℤ) + (a (n - 1) : ℤ) - 2 * (a n : ℤ)\n  let precedingGap : ℕ → ℕ := fun n => primeAt n - primeAt (n - 1)\n  ∀ n : ℕ, 3 ≤ n → secondDifference n < 0 →\n    ∀ m : ℕ, 2 ≤ m → m < n → precedingGap m < precedingGap n\n",
+    "state": "preparing",
+    "target_digest": "8e5bb158f72bf8eb8c8606713abfd788c686686c30d88261c02a2d8f914a40c8"
+  },
+  "target_id": "proposition"
+}

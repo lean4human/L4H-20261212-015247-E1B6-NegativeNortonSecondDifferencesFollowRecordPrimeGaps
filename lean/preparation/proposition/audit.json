@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index one is the prime two and occurs as the predecessor in the gap ending at index two.",
+      "clause": "one-based-prime-index",
+      "conclusion": "The manuscript and the Lean enumeration select the same prime at every index used in the question.",
+      "definitions": "The nth prime is the element at index n minus one in the increasing enumeration of primes by natural numbers.",
+      "dependencies": "The prime enumeration supplied by Mathlib orders natural numbers that satisfy primality.",
+      "hypotheses": "The paper indexes the primes in increasing order. Its threshold begins with an odd prime, whose index is at least two.",
+      "nonvacuity": "There are infinitely many primes and this includes the initial primes two and three needed for the first gap.",
+      "quantifiers": "Prime indices start at one. The bounds on the later indices ensure that each prime used here has a positive index.",
+      "scope_and_credit": "Zelinsky fixes the notation at the opening of Section Five and uses it throughout the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero there are no factors, so the product is one. At positive length the last offset is one less than the length.",
+      "clause": "finite-euler-factor-product",
+      "conclusion": "The two products in the paper are obtained by taking one fewer factor than the crossing length and then the crossing length itself.",
+      "definitions": "Each factor is the selected prime divided by that same prime minus one. Lean takes this product in the rationals.",
+      "dependencies": "Finset range enumerates all offsets from zero up to but excluding the length, and its empty product is one.",
+      "hypotheses": "The start is at least two in each use that defines a Norton length. Every denominator is positive since primes exceed one.",
+      "nonvacuity": "The finite product is defined at every allowed start and length, with all of its rational factors positive.",
+      "quantifiers": "For each allowed start and each nonnegative length the consecutive factors are indexed by offsets strictly less than that length.",
+      "scope_and_credit": "The product is the one in the Norton definition that Zelinsky quotes in equation Eighty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A crossing of length one uses the empty product for the preceding comparison. The smallest start used in the question is two.",
+      "clause": "strict-norton-threshold",
+      "conclusion": "The infimum of the singleton set of eligible lengths equals the Norton length as used in the question.",
+      "definitions": "The eligible lengths have positive length and satisfy the paper’s two strict inequalities on consecutive products.",
+      "dependencies": "The correspondence uses Euler product divergence, the parity of odd-prime factors, and the natural-number infimum of a singleton.",
+      "hypotheses": "Strict increase of the products follows from the factors exceeding one. Each positive length from these odd starts has an odd numerator and an even denominator before reduction, so equality to two cannot occur.",
+      "nonvacuity": "The Euler product over the primes diverges, and deleting finitely many initial factors preserves divergence. The increasing products therefore cross two strictly at a finite length.",
+      "quantifiers": "Each start at index two or later has a unique positive crossing length. The infimum selects this length.",
+      "scope_and_credit": "Zelinsky attributes the threshold length and both strict inequalities to Norton on page thirty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index three the preceding length is the one starting at the second prime, which is in the stated domain.",
+      "clause": "signed-second-difference",
+      "conclusion": "The result is the signed integer expression on page forty-five, so a negative value can trigger the question.",
+      "definitions": "Lean casts each length to the integers and adds the successor and predecessor lengths, then subtracts twice the central length.",
+      "dependencies": "The expression depends on the three Norton lengths and ordinary signed integer addition and subtraction.",
+      "hypotheses": "The bound on the index ensures the predecessor index is at least two, and the other two starts also satisfy the Norton definition.",
+      "nonvacuity": "Zelinsky reports negative values at indices thirty-one and one hundred, demonstrating the antecedent considered in the question.",
+      "quantifiers": "The second difference is evaluated at every index of at least three, where all three Norton lengths are defined.",
+      "scope_and_credit": "The second-difference formula used in this question is introduced by Zelinsky on page forty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible gap is from two to three, which is the gap indexed by two in the manuscript.",
+      "clause": "preceding-prime-gap",
+      "conclusion": "The gap associated with each prime is the one whose right endpoint is that prime, as in the paper.",
+      "definitions": "The preceding gap is the prime at the given index minus the prime at the previous index.",
+      "dependencies": "The gap depends only on the one-based prime enumeration and the order of consecutive primes.",
+      "hypotheses": "The increasing prime enumeration makes this difference positive and makes natural subtraction agree with integer subtraction.",
+      "nonvacuity": "Every eligible prime and its immediate predecessor exist in the infinite increasing prime sequence.",
+      "quantifiers": "Every gap used in the comparison ends at an index of at least two and has a predecessor in the prime sequence.",
+      "scope_and_credit": "Zelinsky specifies this preceding gap in the paragraph that motivates the strict record test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An equal earlier gap fails the strict comparison. At index three the comparison includes the gap ending at index two.",
+      "clause": "negative-implies-strict-record",
+      "conclusion": "The Lean proposition asks for the resulting strict inequality for all earlier eligible indices, exactly the subset implication in Question Two.",
+      "definitions": "A record is a gap strictly larger than every earlier existing gap. The manuscript’s greater-than comparison is the Lean less-than comparison with its operands exchanged.",
+      "dependencies": "The final clause uses the signed second difference and the preceding-gap function at the tested index and all eligible earlier indices.",
+      "hypotheses": "The antecedent is the strictly negative signed second difference. The inner bounds include every earlier prime that has a predecessor.",
+      "nonvacuity": "The paper’s negative examples show why the antecedent is substantive. The review assesses the implication as the proposed statement.",
+      "quantifiers": "Every index of at least three is tested. Each earlier gap index at least two is then universally quantified.",
+      "scope_and_credit": "The universal implication is Zelinsky’s independently numbered Question Two. The other numbered questions concern different properties of the differences.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "efd746f00fc20bf32a2cb44960ded98f1397fcf255adf083477b8b631d2d96fb",
+  "repository": "lean4human/L4H-20261212-015247-E1B6-NegativeNortonSecondDifferencesFollowRecordPrimeGaps",
+  "reviewer_operation": "site-review-o-0sWdmwjNg-YsHwPC1Ebj7_PlSjNBwVIzkRhrfedUk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation Eighty on page thirty-five fixes the prime product and the two strict comparisons around the crossing, and page forty-five fixes the signed centered difference and the preceding gap. The audit accounts for those definitions and for the full universal implication of Question Two, including the negative antecedent, the earliest meaningful indices, all earlier gaps and strict comparison.",
+  "source_digest": "bf0445aec167d9f76b6476a88763ad6f830ae09ebdfc78d3dee0486c0d27d414",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "此问考察 Norton 阈值长度的二阶差分为负，是否足以推出相应素数之前的间隙严格超过所有更早的间隙。"
         }
       },
+      "review": {
+        "boundary_cases": "The prime at index one is available for the first gap, and the first centered difference uses the length starting at index two. A tied gap fails the strict record comparison.",
+        "correspondence": {
+          "conclusion": "For every admissible tested index with a negative second difference, its preceding gap must exceed each earlier gap strictly.",
+          "correspondence": "The one-based prime indices, rational finite products, natural crossing lengths and signed integer differences in the Lean target realize the objects in the original question.",
+          "definitions": "Equation Eighty supplies the two strict comparisons around the threshold. Page forty-five supplies the centered signed difference and the preceding gap.",
+          "hypotheses": "The tested index is at least three so that the preceding threshold length is defined. Each compared earlier gap ends at a prime whose index is at least two.",
+          "reviewer": "site-review-o-0sWdmwjNg-YsHwPC1Ebj7_PlSjNBwVIzkRhrfedUk",
+          "scope": "The target expresses Question Two on page forty-five by itself. Its quantifiers formalize the subset relation posed by Zelinsky.",
+          "source_statement": "Page forty-five, Question Two asks whether every negative signed second difference of the Norton threshold length occurs at a strict record preceding prime gap."
+        },
+        "dependencies": "The statement uses the increasing prime enumeration, finite rational products, a least natural crossing length and integer arithmetic. Correspondence of the crossing with the length uses the classical divergence of the prime Euler product.",
+        "domains": "The manuscript uses integer indices with nonnegative lower bounds, so the corresponding Lean natural indices have exactly the same admissible values. The difference of lengths is signed.",
+        "evidence": {
+          "audit_sha256": "4584f56028ea0d9673f3779425aa1f1aedc7fe9a6c83a9fc13d75993c355b09d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "efd746f00fc20bf32a2cb44960ded98f1397fcf255adf083477b8b631d2d96fb"
+        },
+        "nonvacuity": "Every allowed start has a unique strict crossing by the divergence and strict increase of the prime products and the parity obstruction to equality. The paper exhibits negative second differences.",
+        "preparer": "site-publication-bdedcb90b587e873c63f33ab4ab7ae10b5c09bae",
+        "reviewer": "site-review-o-0sWdmwjNg-YsHwPC1Ebj7_PlSjNBwVIzkRhrfedUk",
+        "source_sha256": "bf0445aec167d9f76b6476a88763ad6f830ae09ebdfc78d3dee0486c0d27d414",
+        "target_digest": "8e5bb158f72bf8eb8c8606713abfd788c686686c30d88261c02a2d8f914a40c8"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "bdedcb90b587e873c63f33ab4ab7ae10b5c09bae",
         "sha256": "bf0445aec167d9f76b6476a88763ad6f830ae09ebdfc78d3dee0486c0d27d414"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8e5bb158f72bf8eb8c8606713abfd788c686686c30d88261c02a2d8f914a40c8"
     }
   }
