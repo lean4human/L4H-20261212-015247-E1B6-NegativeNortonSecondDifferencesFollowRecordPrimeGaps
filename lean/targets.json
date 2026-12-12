@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-015247-E1B6-NegativeNortonSecondDifferencesFollowRecordPrimeGaps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 3$, let\n$$f(n)=a(n+1)+a(n-1)-2a(n).$$\nFor each integer $j\\ge 2$, write $g(j)=p_j-p_{j-1}$ for the prime gap immediately before $p_j$. For every $n\\ge 3$ with $f(n)<0$, does $g(n)>g(m)$ hold for every integer $m$ with $2\\le m<n$?",
+          "title": "Zelinsky’s Question Two on negative Norton second differences and record prime gaps",
+          "value": "The question asks whether a negative second difference of the Norton threshold length forces a strict record among preceding prime gaps."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，定义有符号二阶差分\n$$f(n)=a(n+1)+a(n-1)-2a(n).$$\n对每个整数 $j\\ge 2$，记 $g(j)=p_j-p_{j-1}$ 为紧邻 $p_j$ 之前的素数间隙。是否对每个满足 $f(n)<0$ 的 $n\\ge 3$，以及每个满足 $2\\le m<n$ 的整数 $m$，都有 $g(n)>g(m)$？",
+          "title": "Zelinsky 关于负的 Norton 长度二阶差分与创纪录素数间隙的第二问",
+          "value": "此问考察 Norton 阈值长度的二阶差分为负，是否足以推出相应素数之前的间隙严格超过所有更早的间隙。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua Zelinsky"
+        ],
+        "locator": "Section Five, page forty-five, Question Two following Proposition Three. The Norton threshold length is defined in Equation Eighty on page thirty-five.",
+        "path": "README.md",
+        "prior_credit": "Joshua Zelinsky posed the question and credited K. Norton with defining the threshold length. Zelinsky defined the second difference and the strict record condition on page forty-five.",
+        "revision": "bdedcb90b587e873c63f33ab4ab7ae10b5c09bae",
+        "sha256": "bf0445aec167d9f76b6476a88763ad6f830ae09ebdfc78d3dee0486c0d27d414"
+      },
+      "state": "preparing",
+      "target_digest": "8e5bb158f72bf8eb8c8606713abfd788c686686c30d88261c02a2d8f914a40c8"
+    }
+  }
 }
