@@ -1,4 +1,4 @@
-import NortonCounts
+import NortonProduct46_4775
 
 open scoped BigOperators
 

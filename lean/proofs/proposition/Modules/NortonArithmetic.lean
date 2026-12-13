@@ -1,4 +1,5 @@
 import Mathlib
+import NortonBlocks17
 
 open scoped BigOperators
 
@@ -97,11 +98,6 @@ theorem denominator_pos (a b : ℕ) :
   · simp [denominatorAt, h, Nat.sub_pos_of_lt h.one_lt]
   · simp [denominatorAt, h]
 
-def trialPrimes : List ℕ := [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227]
-
-def fastPrime (n : ℕ) : Bool :=
-  decide (2 ≤ n) && !(trialPrimes.any fun p => decide (p * p ≤ n) && (n % p == 0))
-
 theorem trialPrimes_complete (p : ℕ) (hp : p < 229) :
     p ∈ trialPrimes ↔ p.Prime := by
   interval_cases p <;> norm_num [trialPrimes]
@@ -142,9 +138,6 @@ theorem countFast (n : ℕ) (hn : n ≤ 229 ^ 2) :
   apply Finset.filter_congr
   intro p hp
   exact (fastPrime_correct ((Finset.mem_range.mp hp).trans_le hn)).symm
-
-def fastNumerator (p : ℕ) : ℕ := if fastPrime p then p else 1
-def fastDenominator (p : ℕ) : ℕ := if fastPrime p then p - 1 else 1
 
 theorem numerator_fast (a b : ℕ) (hb : b ≤ 229 ^ 2) :
     (∏ p ∈ Finset.Ico a b, numeratorAt p) = ∏ p ∈ Finset.Ico a b, fastNumerator p := by

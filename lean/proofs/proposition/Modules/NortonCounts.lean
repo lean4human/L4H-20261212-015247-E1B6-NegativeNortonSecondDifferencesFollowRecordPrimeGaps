@@ -1,22 +1,4 @@
-import NortonBlocks0
-import NortonBlocks1
-import NortonBlocks2
-import NortonBlocks3
-import NortonBlocks4
-import NortonBlocks5
-import NortonBlocks6
-import NortonBlocks7
-import NortonBlocks8
-import NortonBlocks9
-import NortonBlocks10
-import NortonBlocks11
-import NortonBlocks12
-import NortonBlocks13
-import NortonBlocks14
-import NortonBlocks15
-import NortonBlocks16
-import NortonBlocks17
-
+import NortonArithmetic
 open scoped BigOperators
 
 private theorem count_step (a w b c d : ℕ) (hb : a + w = b)

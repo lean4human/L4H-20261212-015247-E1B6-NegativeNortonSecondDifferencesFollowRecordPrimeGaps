@@ -1,4 +1,4 @@
-import NortonArithmetic
+import NortonBlocks12
 
 open scoped BigOperators
 
